@@ -63,6 +63,12 @@
   width: 46px;
   height: 35px;
 }
+/* The cat is a .boil element, so its frame animation would also hit the
+   hat's img: keep the hat still and always visible */
+.project-cat .winter-cat-hat img {
+  animation: none;
+  opacity: 1;
+}
 
 /* ---------- Footer: snögubbe-katt + snödriva ---------- */
 .footer-controller {
