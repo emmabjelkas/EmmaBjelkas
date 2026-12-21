@@ -63,11 +63,13 @@
   width: 46px;
   height: 35px;
 }
-/* The cat is a .boil element, so its frame animation would also hit the
-   hat's img: keep the hat still and always visible */
-.project-cat .winter-cat-hat img {
-  animation: none;
-  opacity: 1;
+/* The hat has three frames of its own, shown in step with the cat's three
+   boil frames, so the hat is on every frame and wiggles along with the cat */
+.winter-cat-hat img:nth-child(2) {
+  transform: translate(-0.5px, -0.5px) rotate(2deg);
+}
+.winter-cat-hat img:nth-child(3) {
+  transform: translate(0.5px, -0.8px) rotate(-1.5deg);
 }
 
 /* ---------- Footer: snögubbe-katt + snödriva ---------- */

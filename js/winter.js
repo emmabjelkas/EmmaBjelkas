@@ -28,7 +28,25 @@
 
   // Tomteluva på katten vid Stallbacken
   var cat = document.querySelector(".project-cat");
-  if (cat) cat.appendChild(el("div", "winter-cat-hat", '<img src="' + A + 'santa-hat.svg" alt="" />'));
+  // (tre bildrutor som byts i takt med kattens tre bildrutor)
+  if (cat) {
+    var hatImg = '<img src="' + A + 'santa-hat.svg" alt="" />';
+    var hat = cat.appendChild(el("div", "boil winter-cat-hat", hatImg + hatImg + hatImg));
+    // The hat's frames start later than the cat's (added by this script),
+    // so line their animations up with the cat's frame by frame.
+    var catFrames = cat.querySelectorAll(":scope > img");
+    var hatFrames = hat.querySelectorAll("img");
+    if (hatFrames[0].getAnimations) {
+      hatFrames.forEach(function (hatFrame, i) {
+        var c = catFrames[i] && catFrames[i].getAnimations()[0];
+        var h = hatFrame.getAnimations()[0];
+        if (!c || !h) return;
+        Promise.all([c.ready, h.ready]).then(function () {
+          h.currentTime = c.currentTime;
+        });
+      });
+    }
+  }
 
   // Snödriva med snögubbe-katt längst ned i footern
   var footer = document.querySelector(".site-footer");
