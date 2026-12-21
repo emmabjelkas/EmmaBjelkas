@@ -1,0 +1,184 @@
+/* =====================================================================
+   VINTERVERSION (jul 2026) – tillfällig
+   Allt vinter-specifikt ligger i den här filen, js/winter.js och
+   assets/winter/. Se WINTER.md för hur det tas bort efter jul.
+   Design: Figma "Hemsida – portfolio" → sektion "Jul 2026 – julversion av startsidan"
+   ===================================================================== */
+
+/* ---------- Ljusslinga (överst, ovanför navigeringen) ---------- */
+.winter-lights {
+  position: relative;
+  z-index: 101; /* bulbs hang a little over the nav's top edge */
+  height: 70px;
+  pointer-events: none;
+}
+.winter-lights::before,
+.winter-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -8px 0; /* svg is 77.95 px tall: bulbs + glow below the 70 px band */
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 1513.5px 77.95px;
+}
+.winter-lights::before {
+  background-image: url("../assets/winter/lights-desktop-1.svg");
+}
+.winter-lights::after {
+  background-image: url("../assets/winter/lights-desktop-2.svg");
+  animation: winter-blink 1.6s infinite step-end;
+}
+@keyframes winter-blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Tomteluva på porträttet ---------- */
+.winter-hat {
+  position: absolute;
+  z-index: 2;
+  left: 44%;
+  top: 4%;
+  width: 72%;
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  pointer-events: none;
+}
+.winter-hat img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Tomteluva på katten vid Stallbacken ---------- */
+.winter-cat-hat {
+  position: absolute;
+  z-index: 1;
+  left: 34px;
+  top: -7px;
+  width: 46px;
+  height: 35px;
+}
+
+/* ---------- Footer: snögubbe-katt + snödriva ---------- */
+.footer-controller {
+  display: none; /* the controller drawing is swapped for the snow cat */
+}
+.winter-drift {
+  position: relative;
+  height: 110px;
+  background: url("../assets/winter/snowdrift-desktop.svg") center top / 1512px 110px repeat-x;
+}
+html[data-theme="dark"] .winter-drift {
+  background-image: url("../assets/winter/snowdrift-desktop-dark.svg");
+}
+.winter-snowcat {
+  left: calc(50% - 60px + 24px);
+  bottom: 15px;
+  width: 120px;
+  height: 120px;
+}
+
+/* ---------- Snöfall (overlay över hela sidan) ---------- */
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winter-snow__layer {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  top: -1100px;
+  bottom: 0;
+  background: url("../assets/winter/snowfall-desktop.svg") center top / 1512px 1100px repeat;
+  animation: winter-fall 14s linear infinite, winter-sway 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes winter-fall {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 1100px;
+  }
+}
+@keyframes winter-sway {
+  from {
+    transform: translateX(-12px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 900px) {
+  .winter-lights {
+    height: 65px;
+  }
+  .winter-lights::before,
+  .winter-lights::after {
+    left: -5.5px;
+    right: -5.5px;
+    bottom: -9.65px;
+    background-size: 404.03px 74.65px;
+    background-position: left top;
+  }
+  .winter-lights::before {
+    background-image: url("../assets/winter/lights-mobile-1.svg");
+  }
+  .winter-lights::after {
+    background-image: url("../assets/winter/lights-mobile-2.svg");
+  }
+  .winter-drift {
+    height: 72px;
+    background-image: url("../assets/winter/snowdrift-mobile.svg");
+    background-size: 393px 72px;
+    background-position: left top;
+  }
+  html[data-theme="dark"] .winter-drift {
+    background-image: url("../assets/winter/snowdrift-mobile-dark.svg");
+  }
+  .winter-hat {
+    width: 66%;
+  }
+  .winter-snowcat {
+    left: calc(50% - 42px);
+    bottom: 8px;
+    width: 84px;
+    height: 84px;
+  }
+  .winter-snow__layer {
+    top: -900px;
+    background-image: url("../assets/winter/snowfall-mobile.svg");
+    background-size: 393px 900px;
+    animation-name: winter-fall-mobile, winter-sway;
+    animation-duration: 12s, 6s;
+  }
+  @keyframes winter-fall-mobile {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 900px;
+    }
+  }
+}
+
+/* Inga rörelser för den som valt bort dem: lamporna slutar blinka, snön stängs av */
+@media (prefers-reduced-motion: reduce) {
+  .winter-lights::after {
+    animation: none;
+    opacity: 0;
+  }
+  .winter-snow {
+    display: none;
+  }
+}
