@@ -20,8 +20,8 @@ vinterversionen lades till (commit `6e02a07`).
 **Ändrad fil** (bara två rader, båda märkta `<!-- VINTER -->`):
 
 - `index.html`
-  - i `<head>`: `<link rel="stylesheet" href="css/winter.css" />`
-  - sist i `<body>`: `<script src="js/winter.js"></script>`
+  - i `<head>`: `<link rel="stylesheet" href="css/winter.css?v=4" />`
+  - sist i `<body>`: `<script src="js/winter.js?v=4"></script>`
 
 Inga andra filer ändrades. Kontrollen-teckningen i footern döljs av
 `css/winter.css` medan vintern är på och kommer tillbaka av sig själv
