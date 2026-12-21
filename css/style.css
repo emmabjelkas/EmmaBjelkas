@@ -22,6 +22,10 @@
   --gra-500: #867f79;
   --gra-600: #69625d;
   --gra-700: #4d4641;
+  --gra-800: #322c28;
+  --gra-900: #1f1915;
+  --toggle-hover: #f1e9e3;
+  color-scheme: light;
 
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -30,6 +34,57 @@
   --max: 1512px;
   --nav-h: 77px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Dark mode (Figma "Dark version") ----------
+   Same token names, dark values. Toggled with data-theme="dark" on <html>
+   (see the inline script in each page's <head> and js/script.js). */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --brun-aktiv: #f3e9e1;
+  --rosa-aktiv: #e08c8b;
+  --ljusrosa: #31140c;
+  --ljusrosa-hover: #a65a5a;
+  --oliv: #b1b765;
+  --oliv-aktiv: #c3c97a;
+  --oliv-hover: #4a5124;
+  --gra-0: #211a16;
+  --gra-50: #161210;
+  --gra-200: #3a312b;
+  --gra-300: #4f4640;
+  --gra-400: #6e6660;
+  --gra-500: #8e8680;
+  --gra-600: #aba39d;
+  --gra-700: #cfc7c1;
+  --gra-800: #e6ded8;
+  --toggle-hover: #2a221d;
+}
+/* The Projects dropdown, the mobile menu and the stat box on case studies stay dark brown in both modes */
+html[data-theme="dark"] .dropdown,
+html[data-theme="dark"] .mobile-menu,
+html[data-theme="dark"] .p-stat__box {
+  --brun-aktiv: #31140c;
+  --rosa-aktiv: #a85253;
+  --ljusrosa: #de9796;
+  --gra-0: #fffdfb;
+  --gra-300: #c4bcb6;
+  --gra-600: #69625d;
+  --gra-700: #4d4641;
+}
+/* In dark mode the footer turns beige */
+html[data-theme="dark"] .site-footer {
+  --brun-aktiv: #e4d0ab;
+  --gra-0: #31140c;
+  --ljusrosa: #31140c;
+  --ljusrosa-hover: #4d2a20;
+  --rosa-aktiv: #31140c;
+  --gra-300: #4d4641;
+  --gra-700: #cdb996;
+}
+/* Smooth colour change while switching theme (class set for a moment by JS) */
+html.theme-switching body,
+html.theme-switching body *:not(.theme-toggle *) {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
 }
 
 @media (max-width: 900px) {
@@ -308,10 +363,65 @@ a:hover .btn--outline {
   line-height: 32px;
   white-space: nowrap;
 }
+.site-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
 .site-nav__links {
   display: flex;
   align-items: center;
   gap: 40px;
+}
+
+/* Light/dark switch ("Lägesväxlare"): sun = light, moon = dark */
+.theme-toggle {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 32px;
+  border-radius: 16px;
+}
+.theme-toggle svg {
+  width: 60px;
+  height: 32px;
+  overflow: visible;
+}
+.theme-toggle__track {
+  fill: transparent;
+  stroke: var(--gra-300);
+  transition: fill 0.2s, stroke 0.2s;
+}
+.theme-toggle:hover .theme-toggle__track {
+  fill: var(--toggle-hover);
+  stroke: var(--brun-aktiv);
+}
+.theme-toggle__knob {
+  fill: var(--brun-aktiv);
+  transition: transform 0.35s var(--ease), fill 0.35s;
+}
+.theme-toggle[aria-checked="true"] .theme-toggle__knob {
+  transform: translateX(28px);
+}
+.theme-toggle__sun,
+.theme-toggle__moon {
+  fill: none;
+  stroke-width: 1.14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.35s;
+}
+.theme-toggle__sun {
+  stroke: var(--gra-0);
+}
+.theme-toggle__moon {
+  stroke: var(--gra-600);
+}
+.theme-toggle[aria-checked="true"] .theme-toggle__sun {
+  stroke: var(--gra-600);
+}
+.theme-toggle[aria-checked="true"] .theme-toggle__moon {
+  stroke: var(--gra-0);
 }
 .site-nav__link {
   position: relative;
@@ -490,11 +600,30 @@ a:hover .btn--outline {
     padding-top: 8px;
     padding-bottom: 8px;
   }
+  .site-nav__right {
+    gap: 16px;
+  }
   .site-nav__links {
     display: none;
   }
   .nav-toggle {
     display: block;
+  }
+  html[data-theme="dark"] .menu-open .site-nav {
+    --brun-aktiv: #31140c;
+    --gra-0: #fffdfb;
+    --gra-300: #c4bcb6;
+    --gra-600: #69625d;
+    --gra-700: #4d4641;
+  }
+  .menu-open .theme-toggle {
+    --toggle-hover: rgba(255, 253, 251, 0.08);
+  }
+  /* In dark mode the knob stays light inside the brown menu (Figma) */
+  html[data-theme="dark"] .menu-open .theme-toggle {
+    --brun-aktiv: #f3e9e1;
+    --gra-0: #211a16;
+    --gra-600: #aba39d;
   }
   .menu-open .site-nav {
     background: var(--brun-aktiv);
@@ -822,11 +951,27 @@ a:hover .btn--outline {
   line-height: 88px;
   max-width: 695px;
 }
-.footer-sprig {
-  left: 708px;
-  top: -23px;
+/* Hand-drawn game controller (boils like the other drawings) */
+.footer-controller {
+  position: absolute;
+  left: 716px;
+  top: -26px;
   width: 120px;
   height: 120px;
+  transform: rotate(-22.26deg);
+  pointer-events: none;
+}
+.footer-controller .boil {
+  inset: 0;
+}
+.footer-controller__art--dark {
+  display: none;
+}
+html[data-theme="dark"] .footer-controller__art--light {
+  display: none;
+}
+html[data-theme="dark"] .footer-controller__art--dark {
+  display: block;
 }
 .footer-bottom {
   display: flex;
@@ -856,8 +1001,9 @@ a:hover .btn--outline {
     line-height: 72px;
     max-width: 560px;
   }
-  .footer-sprig {
-    left: 540px;
+  .footer-controller {
+    left: 548px;
+    top: -30px;
   }
 }
 @media (max-width: 900px) {
@@ -876,12 +1022,12 @@ a:hover .btn--outline {
     line-height: 52px;
     max-width: 280px;
   }
-  .footer-sprig {
+  .footer-controller {
     left: auto;
-    right: 0;
-    top: 36px;
-    width: 80px;
-    height: 80px;
+    right: -1px;
+    top: 4px;
+    width: 94.5px;
+    height: 94.5px;
   }
   .footer-cta .btn {
     width: 100%;

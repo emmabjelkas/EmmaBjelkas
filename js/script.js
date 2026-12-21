@@ -4,6 +4,44 @@
 
   document.documentElement.classList.add("js");
 
+  /* ---------- Light / dark mode ----------
+     The inline script in <head> sets data-theme before the page paints:
+     the visitor's saved choice, otherwise light mode. */
+  var root = document.documentElement;
+  var THEME_KEY = "eb-theme";
+  var toggles = document.querySelectorAll(".theme-toggle");
+  var switchTimer;
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function syncToggles() {
+    var dark = currentTheme() === "dark";
+    toggles.forEach(function (t) {
+      t.setAttribute("aria-checked", String(dark));
+    });
+  }
+  function applyTheme(theme, save) {
+    root.classList.add("theme-switching");
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(function () {
+      root.classList.remove("theme-switching");
+    }, 450);
+    root.setAttribute("data-theme", theme);
+    syncToggles();
+    if (save) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+  }
+  syncToggles();
+  toggles.forEach(function (t) {
+    t.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+    });
+  });
+
   /* ---------- Desktop "Projects" dropdown ---------- */
   document.querySelectorAll(".has-dropdown").forEach(function (wrap) {
     var trigger = wrap.querySelector("[aria-haspopup]");

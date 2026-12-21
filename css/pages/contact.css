@@ -6,6 +6,12 @@
   /* Form state colours from the Figma "Formulärfält" component */
   --fokus: #4d7002;
   --fel: #b33736;
+  --fel-bg: #fbeeec;
+}
+html[data-theme="dark"] {
+  --fokus: #c3c97a;
+  --fel: #e08c8b;
+  --fel-bg: #3a201d;
 }
 
 /* ---------- Layout ---------- */
@@ -321,7 +327,7 @@
   border: 1px solid var(--fel);
   border-left-width: 4px;
   border-radius: 10px;
-  background: #fbeeec;
+  background: var(--fel-bg);
   color: var(--brun-aktiv);
   font-size: 16px;
   line-height: 24px;

@@ -331,3 +331,20 @@
   border-radius: 50%;
   background: var(--oliv-aktiv);
 }
+
+/* Hand-drawn cat sitting on top of the Stallbacken card (desktop only) */
+.work .project {
+  position: relative;
+}
+.project-cat {
+  left: 0;
+  top: -106px;
+  width: 120px;
+  height: 120px;
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  .project-cat {
+    display: none;
+  }
+}

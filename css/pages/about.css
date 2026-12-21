@@ -2,10 +2,6 @@
    About page – Figma 470:1081 (desktop) / 470:1244 (mobile)
    ========================================================= */
 
-:root {
-  --gra-800: #322c28;
-}
-
 .about-page {
   display: flex;
   flex-direction: column;
